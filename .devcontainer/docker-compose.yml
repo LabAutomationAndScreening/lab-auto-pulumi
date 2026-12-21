@@ -20,7 +20,7 @@ services:
       - python_venv:/workspaces/lab-auto-pulumi/.venv
     command: sleep infinity
     ports:
-      - "64123:2222"
+      - "27954:2222"
     environment:
       - AWS_PROFILE=localstack
       - AWS_DEFAULT_REGION=us-east-1
