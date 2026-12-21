@@ -1,5 +1,5 @@
 # Changes here will be overwritten by Copier
-_commit: v0.0.86
+_commit: v0.0.98
 _src_path: gh:LabAutomationAndScreening/copier-python-package-template
 configure_python_asyncio: false
 configure_vcrpy: false
@@ -10,6 +10,7 @@ full_repo_url: https://github.com/LabAutomationAndScreening/lab-auto-pulumi
 install_aws_ssm_port_forwarding_plugin: false
 install_claude_cli: true
 is_open_source: true
+measure_python_subprocess_coverage: false
 package_name: lab-auto-pulumi
 primary_author: Eli Fine
 pull_from_ecr: false
@@ -22,7 +23,7 @@ python_version: 3.12.7
 repo_name: lab-auto-pulumi
 repo_names_for_codespaces_read_permissions: ''
 repo_org_name: LabAutomationAndScreening
-ssh_port_number: 64123
+ssh_port_number: 27954
 use_codecov: true
 use_windows_in_ci: false
 use_windows_in_exe_ci: false
