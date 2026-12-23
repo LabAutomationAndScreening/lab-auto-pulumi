@@ -27,6 +27,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Describe security fixes or improvements.
 
 ---
+## [0.8.0] - 2026-12-23
+
+### Added
+- `WorkloadLifecycle`: the steps an AWS account goes through from normal use to being closed (`ACTIVE`,
+  `DECOMMISSIONING`, `CLOSING_ALLOWED`).
+- `AwsAccountInfo.lifecycle`: the account's step, `ACTIVE` by default. It is left out of the JSON while it is `ACTIVE`,
+  so stored workload information doesn't change until an account leaves that step. Older versions of this library ignore
+  the field.
+- `AwsLogicalWorkload.all_accounts`: the production, staging and development accounts, in that order.
+
+---
 ## [0.7.0] - 2026-10-21
 
 ### Added
