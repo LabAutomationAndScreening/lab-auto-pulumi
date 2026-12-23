@@ -99,6 +99,8 @@
         ".config/taskfiles/copier-template.yaml",
         ".config/taskfiles/github.yaml",
         ".config/taskfiles/scripts/delete_false_positive_rej.py",
+        ".config/taskfiles/scripts/dependabot_alerts.py",
+        ".config/taskfiles/scripts/github_cli.py",
         ".config/taskfiles/scripts/wait_for_ai_review.py",
         ".config/taskfiles/scripts/wait_for_ci.py",
         ".devcontainer/Dockerfile",
