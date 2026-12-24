@@ -8,4 +8,4 @@ class WorkloadLifecycle(StrEnum):
 
     @property
     def protects_accounts(self) -> bool:
-        return True
+        return False
