@@ -19,4 +19,4 @@ class AwsLogicalWorkload(BaseModel):
 
     @property
     def all_accounts(self) -> list[AwsAccountInfo]:
-        return []
+        return [*self.prod_accounts, *self.staging_accounts, *self.dev_accounts]
