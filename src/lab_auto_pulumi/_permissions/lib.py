@@ -10,11 +10,18 @@ from ..lib import create_resource_name_safe_str
 from ..lifecycle import WorkloadLifecycle
 
 
+def _is_active(lifecycle: WorkloadLifecycle) -> bool:
+    return lifecycle is WorkloadLifecycle.ACTIVE
+
+
 class AwsAccountInfo(BaseModel, frozen=True):
     version: str = "0.0.1"
     id: str
     name: str
-    lifecycle: WorkloadLifecycle = Field(default=WorkloadLifecycle.ACTIVE, exclude=True)
+    lifecycle: WorkloadLifecycle = Field(
+        default=WorkloadLifecycle.ACTIVE,
+        exclude_if=_is_active,  # so that JSON already stored for active accounts doesn't change
+    )
 
 
 class OrgInfo(BaseModel):
