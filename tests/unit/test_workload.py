@@ -14,7 +14,8 @@ def _random_account_id() -> str:
 
 
 def _random_accounts() -> list[AwsAccountInfo]:
-    return [AwsAccountInfo(id=_random_account_id(), name=str(uuid4())) for _ in range(random.randint(1, 3))]
+    account_count = random.randint(1, 3)  # 3 is an arbitrary upper bound
+    return [AwsAccountInfo(id=_random_account_id(), name=str(uuid4())) for _ in range(account_count)]
 
 
 def _random_account_json_without_lifecycle() -> str:
