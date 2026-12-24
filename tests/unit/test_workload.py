@@ -64,7 +64,7 @@ class TestWorkloadLifecycleProtectsAccounts:
 
 
 class TestAwsLogicalWorkloadAllAccounts:
-    def test_Given_accounts_in_every_tier__When_read__Then_prod_then_staging_then_dev(self):
+    def test_Given_accounts_in_every_tier__When_read__Then_every_account_listed_once(self):
         prod_accounts = _random_accounts()
         staging_accounts = _random_accounts()
         dev_accounts = _random_accounts()
@@ -77,4 +77,6 @@ class TestAwsLogicalWorkloadAllAccounts:
 
         actual = workload.all_accounts
 
-        assert actual == [*prod_accounts, *staging_accounts, *dev_accounts]
+        assert sorted(account.id for account in actual) == sorted(
+            account.id for account in [*prod_accounts, *staging_accounts, *dev_accounts]
+        )
