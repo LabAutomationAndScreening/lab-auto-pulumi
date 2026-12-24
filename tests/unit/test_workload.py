@@ -2,6 +2,8 @@ import json
 import random
 from uuid import uuid4
 
+import pytest
+
 from lab_auto_pulumi import AwsAccountInfo
 from lab_auto_pulumi import AwsLogicalWorkload
 from lab_auto_pulumi import WorkloadLifecycle
@@ -45,3 +47,13 @@ class TestAwsAccountInfoLifecycle:
 class TestWorkloadLifecycleProtectsAccounts:
     def test_When_closing_is_allowed__Then_false(self):
         assert WorkloadLifecycle.CLOSING_ALLOWED.protects_accounts is False
+
+    @pytest.mark.parametrize(
+        "lifecycle",
+        [
+            pytest.param(WorkloadLifecycle.ACTIVE, id="in-normal-use"),
+            pytest.param(WorkloadLifecycle.DECOMMISSIONING, id="resources-still-being-deleted"),
+        ],
+    )
+    def test_When_closing_is_not_allowed_yet__Then_true(self, lifecycle: WorkloadLifecycle):
+        assert lifecycle.protects_accounts is True
