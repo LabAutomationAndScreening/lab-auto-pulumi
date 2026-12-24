@@ -3,6 +3,7 @@ import random
 from uuid import uuid4
 
 from lab_auto_pulumi import AwsAccountInfo
+from lab_auto_pulumi import AwsLogicalWorkload
 from lab_auto_pulumi import WorkloadLifecycle
 
 
@@ -28,3 +29,12 @@ class TestAwsAccountInfoLifecycle:
         actual = account.model_dump_json()
 
         assert actual == stored_json
+
+    def test_Given_account_that_is_not_active__When_workload_dumped_and_parsed__Then_lifecycle_kept(self):
+        lifecycle = random.choice([member for member in WorkloadLifecycle if member != WorkloadLifecycle.ACTIVE])
+        account = AwsAccountInfo(id=_random_account_id(), name=str(uuid4()), lifecycle=lifecycle)
+        workload = AwsLogicalWorkload(name=str(uuid4()), prod_accounts=[account])
+
+        actual = AwsLogicalWorkload.model_validate_json(workload.model_dump_json())
+
+        assert actual.prod_accounts == [account]
