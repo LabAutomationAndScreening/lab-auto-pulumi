@@ -16,3 +16,7 @@ class AwsLogicalWorkload(BaseModel):
     dev_accounts: list[AwsAccountInfo] = Field(
         default_factory=list
     )  # TODO: convert to a set with deterministic ordering to avoid false positive diffs
+
+    @property
+    def all_accounts(self) -> list[AwsAccountInfo]:
+        return []

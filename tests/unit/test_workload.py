@@ -13,6 +13,10 @@ def _random_account_id() -> str:
     return str(random.randint(10**11, 10**12 - 1))
 
 
+def _random_accounts() -> list[AwsAccountInfo]:
+    return [AwsAccountInfo(id=_random_account_id(), name=str(uuid4())) for _ in range(random.randint(1, 3))]
+
+
 def _random_account_json_without_lifecycle() -> str:
     return json.dumps(
         {"version": str(uuid4()), "id": _random_account_id(), "name": str(uuid4())},
@@ -57,3 +61,20 @@ class TestWorkloadLifecycleProtectsAccounts:
     )
     def test_When_closing_is_not_allowed_yet__Then_true(self, lifecycle: WorkloadLifecycle):
         assert lifecycle.protects_accounts is True
+
+
+class TestAwsLogicalWorkloadAllAccounts:
+    def test_Given_accounts_in_every_tier__When_read__Then_prod_then_staging_then_dev(self):
+        prod_accounts = _random_accounts()
+        staging_accounts = _random_accounts()
+        dev_accounts = _random_accounts()
+        workload = AwsLogicalWorkload(
+            name=str(uuid4()),
+            prod_accounts=prod_accounts,
+            staging_accounts=staging_accounts,
+            dev_accounts=dev_accounts,
+        )
+
+        actual = workload.all_accounts
+
+        assert actual == [*prod_accounts, *staging_accounts, *dev_accounts]
