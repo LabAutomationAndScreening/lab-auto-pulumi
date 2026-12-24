@@ -7,12 +7,14 @@ from pydantic import BaseModel
 from pydantic import Field
 
 from ..lib import create_resource_name_safe_str
+from ..lifecycle import WorkloadLifecycle
 
 
 class AwsAccountInfo(BaseModel, frozen=True):
     version: str = "0.0.1"
     id: str
     name: str
+    lifecycle: WorkloadLifecycle | None = None
 
 
 class OrgInfo(BaseModel):

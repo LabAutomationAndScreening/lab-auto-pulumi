@@ -1,0 +1,5 @@
+from enum import StrEnum
+
+
+class WorkloadLifecycle(StrEnum):
+    ACTIVE = "active"

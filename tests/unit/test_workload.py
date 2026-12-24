@@ -1,0 +1,19 @@
+import json
+import random
+from uuid import uuid4
+
+from lab_auto_pulumi import AwsAccountInfo
+from lab_auto_pulumi import WorkloadLifecycle
+
+
+def _random_account_id() -> str:
+    return str(random.randint(10**11, 10**12 - 1))
+
+
+class TestAwsAccountInfoLifecycle:
+    def test_When_json_without_a_lifecycle_parsed__Then_active(self):
+        stored_json = json.dumps({"version": str(uuid4()), "id": _random_account_id(), "name": str(uuid4())})
+
+        actual = AwsAccountInfo.model_validate_json(stored_json)
+
+        assert actual.lifecycle == WorkloadLifecycle.ACTIVE
