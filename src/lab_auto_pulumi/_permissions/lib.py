@@ -14,7 +14,7 @@ class AwsAccountInfo(BaseModel, frozen=True):
     version: str = "0.0.1"
     id: str
     name: str
-    lifecycle: WorkloadLifecycle | None = None
+    lifecycle: WorkloadLifecycle = WorkloadLifecycle.ACTIVE
 
 
 class OrgInfo(BaseModel):
