@@ -11,19 +11,21 @@ def _random_account_id() -> str:
     return str(random.randint(10**11, 10**12 - 1))
 
 
+def _random_account_json_without_lifecycle() -> str:
+    return json.dumps(
+        {"version": str(uuid4()), "id": _random_account_id(), "name": str(uuid4())},
+        separators=(",", ":"),  # as pydantic writes it
+    )
+
+
 class TestAwsAccountInfoLifecycle:
     def test_When_json_without_a_lifecycle_parsed__Then_active(self):
-        stored_json = json.dumps({"version": str(uuid4()), "id": _random_account_id(), "name": str(uuid4())})
-
-        actual = AwsAccountInfo.model_validate_json(stored_json)
+        actual = AwsAccountInfo.model_validate_json(_random_account_json_without_lifecycle())
 
         assert actual.lifecycle == WorkloadLifecycle.ACTIVE
 
     def test_Given_account_parsed_from_json_without_a_lifecycle__When_dumped__Then_same_json(self):
-        stored_json = json.dumps(
-            {"version": str(uuid4()), "id": _random_account_id(), "name": str(uuid4())},
-            separators=(",", ":"),  # as pydantic writes it
-        )
+        stored_json = _random_account_json_without_lifecycle()
         account = AwsAccountInfo.model_validate_json(stored_json)
 
         actual = account.model_dump_json()
