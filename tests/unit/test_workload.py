@@ -17,3 +17,14 @@ class TestAwsAccountInfoLifecycle:
         actual = AwsAccountInfo.model_validate_json(stored_json)
 
         assert actual.lifecycle == WorkloadLifecycle.ACTIVE
+
+    def test_Given_account_parsed_from_json_without_a_lifecycle__When_dumped__Then_same_json(self):
+        stored_json = json.dumps(
+            {"version": str(uuid4()), "id": _random_account_id(), "name": str(uuid4())},
+            separators=(",", ":"),  # as pydantic writes it
+        )
+        account = AwsAccountInfo.model_validate_json(stored_json)
+
+        actual = account.model_dump_json()
+
+        assert actual == stored_json
