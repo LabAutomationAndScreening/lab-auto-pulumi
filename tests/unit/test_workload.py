@@ -40,3 +40,8 @@ class TestAwsAccountInfoLifecycle:
         actual = AwsLogicalWorkload.model_validate_json(workload.model_dump_json())
 
         assert actual.prod_accounts == [account]
+
+
+class TestWorkloadLifecycleProtectsAccounts:
+    def test_When_closing_is_allowed__Then_false(self):
+        assert WorkloadLifecycle.CLOSING_ALLOWED.protects_accounts is False
