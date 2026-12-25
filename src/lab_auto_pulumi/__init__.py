@@ -43,6 +43,7 @@ from .lib import create_resource_name_safe_str
 from .lib import get_manual_artifacts_bucket_name
 from .lib import get_org_managed_ssm_param_value
 from .lib import get_ssm_param_value
+from .lifecycle import WorkloadLifecycle
 from .workload import AwsLogicalWorkload
 
 __all__ = [
@@ -82,6 +83,7 @@ __all__ = [
     "UserInfo",
     "UserNotFoundInIdentityStoreError",
     "Username",
+    "WorkloadLifecycle",
     "WorkloadName",
     "all_created_users",
     "constants",
